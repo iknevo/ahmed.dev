@@ -1,7 +1,7 @@
 import { BackLink } from "@/components/back-link";
 
 type PageHeaderProps = {
-  title: string;
+  title?: string;
   count?: number;
   hint?: string;
 };
@@ -16,13 +16,19 @@ export function PageHeader({
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <BackLink />
 
-        <p className="bg-mode-color text-background p-3 text-center text-xl lg:text-3xl">
-          {title}
-          {count !== undefined && <span className="opacity-60"> ({count})</span>}
-        </p>
+        {title && (
+          <p className="bg-mode-color text-background p-3 text-center text-xl lg:text-3xl">
+            {title}
+            {count !== undefined && <span className="opacity-60"> ({count})</span>}
+          </p>
+        )}
       </div>
 
-      <p className="text-foreground/50 hidden px-2 text-center text-sm md:block">&quot; {hint}</p>
+      <p
+        className={`text-foreground/50 hidden px-2 text-sm md:block ${title ? "text-center" : ""}`}
+      >
+        &quot; {hint}
+      </p>
     </div>
   );
 }

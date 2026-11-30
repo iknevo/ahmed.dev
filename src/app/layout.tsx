@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import { AsciiArt } from "@/components/ascii-art";
 import { KeyHandler } from "@/components/key-handler";
+import { Signature } from "@/components/signature";
 import { StatusLine } from "@/components/status-line";
 
 import "./globals.css";
@@ -32,11 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           id="scroll-container"
           className="flex flex-1 flex-col items-center overflow-auto pt-16"
         >
-          <AsciiArt />
           {children}
         </div>
 
         <StatusLine />
+        <Signature />
       </body>
     </html>
   );

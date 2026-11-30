@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-import { backShortcut, links } from "@/config/links";
+import { backShortcut, links, parentPath } from "@/config/links";
 import { useModeStore } from "@/state/mode-store";
 
 const SCROLL_STEP_PX = 100;
@@ -34,10 +34,10 @@ export function KeyHandler() {
       else window.location.href = href;
     }
 
-    // A shortcut runs as soon as it's complete, so on sub-pages "gb" (back) wins over
-    // "gbl" (blog); the blog shortcut still works from the home page.
     const shortcuts: Shortcut[] = [
-      ...(pathname !== "/" ? [{ shortcut: backShortcut, run: () => router.push("/") }] : []),
+      ...(pathname !== "/"
+        ? [{ shortcut: backShortcut, run: () => router.push(parentPath(pathname)) }]
+        : []),
       ...links.map(({ shortcut, href }) => ({ shortcut, run: () => openLink(href) })),
     ];
 

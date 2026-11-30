@@ -11,16 +11,19 @@ export type LinkItem = {
   color: string;
 };
 
-// Goes back to the home page; only active on sub-pages.
 export const backShortcut = "gb";
+
+export function parentPath(pathname: string) {
+  return pathname.replace(/\/[^/]*\/?$/, "") || "/";
+}
 
 export const links: LinkItem[] = [
   {
-    label: "Projects",
-    href: "/projects",
-    shortcut: "gpr",
-    icon: FaFolderOpen,
-    color: "#89b4fa",
+    label: "Blog",
+    href: "/blog",
+    shortcut: "gbl",
+    icon: SiCheckmarx,
+    color: "#e34f26",
   },
   {
     label: "Skills",
@@ -30,25 +33,18 @@ export const links: LinkItem[] = [
     color: "#a6e3a1",
   },
   {
+    label: "Projects",
+    href: "/projects",
+    shortcut: "gpr",
+    icon: FaFolderOpen,
+    color: "#89b4fa",
+  },
+  {
     label: "Experience",
     href: "/experience",
     shortcut: "gex",
     icon: FaBriefcase,
     color: "#fab387",
-  },
-  {
-    label: "Main portfolio",
-    href: "https://nevo.is-a.dev",
-    shortcut: "gmp",
-    icon: SiHashnode,
-    color: "#e34f26",
-  },
-  {
-    label: "Blog",
-    href: "https://nevo.is-a.dev/blog",
-    shortcut: "gbl",
-    icon: SiCheckmarx,
-    color: "#e34f26",
   },
   {
     label: "Resume",
@@ -70,6 +66,13 @@ export const links: LinkItem[] = [
     shortcut: "gli",
     icon: FaLinkedin,
     color: "#0a66c2",
+  },
+  {
+    label: "Main portfolio",
+    href: "https://nevo.is-a.dev",
+    shortcut: "gmp",
+    icon: SiHashnode,
+    color: "#e34f26",
   },
   {
     label: "Contact Me",

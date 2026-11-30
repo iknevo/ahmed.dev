@@ -19,7 +19,7 @@ export default async function ExperiencePage() {
   const experience = await getExperience();
 
   return (
-    <main className="mt-5 mb-8 flex w-full flex-col gap-8 px-4 lg:w-3/4">
+    <main className="mt-5 mb-8 flex w-full flex-col gap-8 px-4 lg:w-3/4 lg:max-w-5xl">
       <PageHeader title="experience" />
 
       {experience ? (

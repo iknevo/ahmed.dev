@@ -123,7 +123,7 @@ function ProjectRow({ project, index, isOpen, onToggle }: ProjectRowProps) {
             alt={`${name} preview`}
             width={1600}
             height={900}
-            sizes="(min-width: 1024px) 75vw, 100vw"
+            sizes="(min-width: 1024px) 1024px, 100vw"
             className="h-auto w-full border border-[#313346]"
           />
         </div>

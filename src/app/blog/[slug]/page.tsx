@@ -7,6 +7,7 @@ import { getPost, getPosts } from "@/lib/portfolio-api";
 import { PageHeader } from "@/components/page-header";
 import { PostContent } from "@/components/post-content";
 import { PostMeta, PostTags } from "@/components/post-meta";
+import { TrackPostView } from "@/components/track-post-view";
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -29,6 +30,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
   return (
     <main className="mt-5 mb-8 flex w-full flex-col gap-8 px-4 lg:w-3/4 lg:max-w-5xl">
+      <TrackPostView postId={post._id} />
       <PageHeader />
 
       <article className="flex flex-col gap-6 select-text">

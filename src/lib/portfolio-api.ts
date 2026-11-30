@@ -1,4 +1,4 @@
-const API_URL = "https://nevo.is-a.dev/api";
+export const API_URL = "https://nevo.is-a.dev/api";
 
 export type Project = {
   _id: string;

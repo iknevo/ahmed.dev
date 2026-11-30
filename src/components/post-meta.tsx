@@ -10,8 +10,14 @@ export function PostMeta({ post, className = "" }: { post: BlogPost; className?:
       {isValid(date) && <time dateTime={post.createdAt}>{format(date, "MMM d, yyyy")}</time>}
       <span aria-hidden>·</span>
       <span>{post.readingTime}</span>
-      <span aria-hidden>·</span>
-      <span>{post.views} views</span>
+      {post.views > 0 && (
+        <>
+          <span aria-hidden>·</span>
+          <span>
+            {post.views} {post.views === 1 ? "view" : "views"}
+          </span>
+        </>
+      )}
     </p>
   );
 }

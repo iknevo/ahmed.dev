@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getPost, getPosts } from "@/lib/portfolio-api";
+import { type BlogPost, getPost, getPosts } from "@/lib/portfolio-api";
 
 import { PageHeader } from "@/components/page-header";
 import { PostContent } from "@/components/post-content";
@@ -25,8 +26,13 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const [post, posts] = await Promise.all([getPost(slug), getPosts()]);
   if (!post || post.hide) notFound();
+
+  // The API lists newest first, so "previous" is the next entry in the list.
+  const index = posts?.findIndex((p) => p.slug === post.slug) ?? -1;
+  const previous = index >= 0 ? posts?.[index + 1] : undefined;
+  const next = index > 0 ? posts?.[index - 1] : undefined;
 
   return (
     <main className="mt-5 mb-8 flex w-full flex-col gap-8 px-4 lg:w-3/4 lg:max-w-5xl">
@@ -59,6 +65,35 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
         <PostContent markdown={post.doc} />
       </article>
+
+      {(previous || next) && (
+        <nav
+          aria-label="More posts"
+          className="grid gap-4 border-t border-[#313346] pt-6 sm:grid-cols-2"
+        >
+          {previous && <AdjacentPost post={previous} direction="previous" />}
+          {next && <AdjacentPost post={next} direction="next" />}
+        </nav>
+      )}
     </main>
+  );
+}
+
+// No data-nav-item: on post pages j/k scrolls, and nav items would turn it into selection.
+function AdjacentPost({ post, direction }: { post: BlogPost; direction: "previous" | "next" }) {
+  const isNext = direction === "next";
+
+  return (
+    <Link
+      href={`/blog/${post.slug}`}
+      className={`group focus:border-normal flex flex-col gap-1 border border-[#313346] p-4 transition-colors hover:border-[#4a4d66] focus:outline-none ${
+        isNext ? "text-right sm:col-start-2" : ""
+      }`}
+    >
+      <span className="text-foreground/50 text-sm">{isNext ? "next →" : "← previous"}</span>
+      <span className="group-hover:text-normal group-focus:text-normal font-bold">
+        {post.title}
+      </span>
+    </Link>
   );
 }

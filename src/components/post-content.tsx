@@ -2,9 +2,11 @@ import "github-markdown-css/github-markdown-dark.css";
 import "highlight.js/styles/github-dark.css";
 import Image from "next/image";
 import Markdown from "react-markdown";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeHighlight from "rehype-highlight";
 import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
+import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
 import { CodeBlock } from "@/components/code-block";
@@ -33,7 +35,21 @@ export function PostContent({ markdown }: { markdown: string }) {
     <div className="markdown-body max-w-full overflow-x-auto bg-transparent! select-text">
       <Markdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, [rehypeSanitize, schema], rehypeHighlight]}
+        rehypePlugins={[
+          rehypeRaw,
+          [rehypeSanitize, schema],
+          // After sanitize, which would otherwise prefix the ids with "user-content-".
+          rehypeSlug,
+          [
+            rehypeAutolinkHeadings,
+            {
+              behavior: "append",
+              properties: { className: ["heading-anchor"], ariaLabel: "Link to this section" },
+              content: { type: "text", value: "#" },
+            },
+          ],
+          rehypeHighlight,
+        ]}
         components={{
           img: ({ src, alt = "" }) => {
             if (!src || typeof src !== "string") return null;
@@ -55,16 +71,18 @@ export function PostContent({ markdown }: { markdown: string }) {
               <img src={src} alt={alt} loading="lazy" className="my-4 h-auto max-w-full" />
             );
           },
-          a: ({ href = "", children }) => {
+          // Keep the other props (heading anchors rely on their class and aria-label),
+          // but not react-markdown's `node`, which isn't a DOM attribute.
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          a: ({ node, href = "", ...props }) => {
             const isExternal = /^https?:\/\//.test(href);
             return (
               <a
+                {...props}
                 href={href}
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noopener noreferrer" : undefined}
-              >
-                {children}
-              </a>
+              />
             );
           },
           pre: CodeBlock,

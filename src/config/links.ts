@@ -1,7 +1,14 @@
 import type { IconType } from "react-icons";
-import { FaBriefcase, FaFileAlt, FaFolderOpen, FaLayerGroup, FaLinkedin } from "react-icons/fa";
+import {
+  FaBriefcase,
+  FaFileAlt,
+  FaFolderOpen,
+  FaLayerGroup,
+  FaLinkedin,
+  FaPenNib,
+} from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
-import { SiCheckmarx, SiGithub, SiHashnode } from "react-icons/si";
+import { SiGithub, SiHashnode } from "react-icons/si";
 
 export type LinkItem = {
   label: string;
@@ -21,9 +28,10 @@ export const links: LinkItem[] = [
   {
     label: "Blog",
     href: "/blog",
-    shortcut: "gbl",
-    icon: SiCheckmarx,
-    color: "#e34f26",
+    // Must not start with backShortcut ("gb"), or "gb" fires first on sub-pages.
+    shortcut: "gpo",
+    icon: FaPenNib,
+    color: "#f5c2e7",
   },
   {
     label: "Skills",

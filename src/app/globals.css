@@ -39,6 +39,22 @@ body {
   & pre * {
     font-family: var(--font-geist-mono), monospace;
   }
+
+  /* "#" link after each heading, shown on hover/focus like GitHub's anchors. */
+  & :is(h1, h2, h3, h4, h5, h6) {
+    scroll-margin-top: 1rem;
+  }
+  & .heading-anchor {
+    margin-left: 0.5rem;
+    color: var(--normal);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 150ms;
+  }
+  & :is(h1, h2, h3, h4, h5, h6):hover .heading-anchor,
+  & .heading-anchor:focus-visible {
+    opacity: 1;
+  }
 }
 
 .markdown-body ::selection {

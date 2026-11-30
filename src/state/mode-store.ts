@@ -6,18 +6,21 @@ type ModeStore = {
   mode: Mode;
   currentSequence: string;
   focusedIndex: number | undefined;
+  isHelpOpen: boolean;
 
   setMode: (newMode: Mode) => void;
   updateShortcutSequence: (key: string) => void;
   resetShortcutSequence: () => void;
   removeLastShortcutChar: () => void;
   setFocusedIndex: (index: number | undefined) => void;
+  setHelpOpen: (open: boolean) => void;
 };
 
 export const useModeStore = create<ModeStore>((set) => ({
   mode: "NORMAL",
   currentSequence: "",
   focusedIndex: undefined,
+  isHelpOpen: false,
 
   setMode: (newMode) => {
     set((state) => ({
@@ -50,4 +53,5 @@ export const useModeStore = create<ModeStore>((set) => ({
     })),
 
   setFocusedIndex: (index) => set({ focusedIndex: index }),
+  setHelpOpen: (open) => set({ isHelpOpen: open }),
 }));

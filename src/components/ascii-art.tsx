@@ -26,11 +26,20 @@ export function AsciiArt() {
 
   return (
     <>
-      <pre className="block font-mono text-[8px] leading-2.5 whitespace-pre sm:text-[10px] lg:hidden">
+      {/* The art is decorative; screen readers get the name as the page heading instead. */}
+      <h1 className="sr-only">Ahmed Abdelhafiez</h1>
+
+      <pre
+        aria-hidden
+        className="block font-mono text-[8px] leading-2.5 whitespace-pre sm:text-[10px] lg:hidden"
+      >
         {mobileAsciiText}
       </pre>
 
-      <pre className="hidden font-mono text-[10px] leading-3.5 whitespace-pre lg:block xl:text-xs 2xl:text-sm">
+      <pre
+        aria-hidden
+        className="hidden font-mono text-[10px] leading-3.5 whitespace-pre lg:block xl:text-xs 2xl:text-sm"
+      >
         {asciiText}
       </pre>
     </>

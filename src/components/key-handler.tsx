@@ -54,7 +54,20 @@ export function KeyHandler() {
       const key = event.key.toLowerCase();
       const isLetter = /^[a-z]$/.test(key);
 
+      // While help is open it owns the keyboard: only its close keys do anything.
+      if (store.isHelpOpen) {
+        event.preventDefault();
+        if (event.key === "Escape" || event.key === "?" || key === "q") store.setHelpOpen(false);
+        return;
+      }
+
       if (store.mode === "NORMAL") {
+        if (event.key === "?") {
+          event.preventDefault();
+          store.setHelpOpen(true);
+          return;
+        }
+
         if (event.key === "Escape") {
           (document.activeElement as HTMLElement | null)?.blur();
           store.setFocusedIndex(undefined);

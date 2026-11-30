@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { SiHtml5 } from "react-icons/si";
 
 import { useModeStore } from "@/state/mode-store";
@@ -10,6 +11,7 @@ export function StatusLine() {
   const focusedIndex = useModeStore((state) => state.focusedIndex);
   const pathname = usePathname();
   const fileName = pathname === "/" ? "index" : pathname.slice(1);
+  const position = useScrollPosition(pathname);
 
   return (
     <div
@@ -35,11 +37,47 @@ export function StatusLine() {
         HTML
       </span>
 
-      <span className="text-mode-color shrink-0 bg-[#313346] px-1 sm:pr-3 sm:pl-7">Top</span>
+      <span className="text-mode-color box-content w-[4ch] shrink-0 bg-[#313346] px-1 text-right sm:pr-3 sm:pl-7">
+        {position}
+      </span>
 
       <span className="bg-mode-color text-background shrink-0 px-1 sm:pr-3 sm:pl-10">
         {(focusedIndex ?? 0) + 1}:1
       </span>
     </div>
   );
+}
+
+/** Vim's ruler position: "All" when everything fits, otherwise "Top", "Bot" or "NN%". */
+function useScrollPosition(pathname: string) {
+  const [position, setPosition] = useState("All");
+
+  useEffect(() => {
+    const container = document.getElementById("scroll-container");
+    if (!container) return;
+
+    function update() {
+      if (!container) return;
+      const max = container.scrollHeight - container.clientHeight;
+      const top = container.scrollTop;
+      if (max <= 1) setPosition("All");
+      else if (top <= 0) setPosition("Top");
+      else if (top >= max - 1) setPosition("Bot");
+      else setPosition(`${Math.round((top / max) * 100)}%`);
+    }
+
+    // Fires once on observe (initial value), then whenever the page content resizes
+    // (route change, an expanded project, images loading).
+    const resizeObserver = new ResizeObserver(update);
+    resizeObserver.observe(container);
+    for (const child of container.children) resizeObserver.observe(child);
+
+    container.addEventListener("scroll", update, { passive: true });
+    return () => {
+      resizeObserver.disconnect();
+      container.removeEventListener("scroll", update);
+    };
+  }, [pathname]);
+
+  return position;
 }

@@ -27,7 +27,7 @@ export function PageHeader({
       <p
         className={`text-foreground/50 hidden px-2 text-sm md:block ${title ? "text-center" : ""}`}
       >
-        &quot; {hint}
+        &quot; {hint} · ? help
       </p>
     </div>
   );

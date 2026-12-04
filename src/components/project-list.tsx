@@ -50,12 +50,15 @@ function ProjectRow({ project, index, isOpen, onToggle }: ProjectRowProps) {
   return (
     <li
       ref={rowRef}
-      className={`focus-within:border-normal scroll-mt-4 border transition-colors ${isOpen ? "border-[#4a4d66]" : "border-[#313346]"}`}
+      className={`focus-within:border-normal scroll-mt-4 border transition-colors hover:border-[#4a4d66] ${isOpen ? "border-[#4a4d66]" : "border-[#313346]"}`}
     >
-      <div className="flex flex-col gap-2 p-4">
+      {/* The toggle button stretches over this whole summary (its ::after), so clicking anywhere on the card toggles it, like a blog post card. */}
+      <div className="group relative flex flex-col gap-2 p-4">
         <div className="flex items-baseline gap-3">
           <span className="text-foreground/30 text-sm">{String(index + 1).padStart(2, "0")}</span>
-          <h2 className="truncate text-lg font-bold lg:text-xl">{name}</h2>
+          <h2 className="group-hover:text-normal group-focus-within:text-normal truncate text-lg font-bold lg:text-xl">
+            {name}
+          </h2>
           <span className="text-foreground/50 ml-auto shrink-0 text-sm">{year}</span>
         </div>
 
@@ -81,7 +84,7 @@ function ProjectRow({ project, index, isOpen, onToggle }: ProjectRowProps) {
             onClick={onToggle}
             aria-expanded={isOpen}
             aria-controls={detailsId}
-            className="text-foreground/60 hover:text-foreground ml-auto shrink-0 px-2 py-1 text-sm whitespace-nowrap hover:bg-[#313346] focus:bg-[#313346] focus:outline-none"
+            className="text-foreground/60 group-hover:text-foreground focus:text-foreground ml-auto shrink-0 cursor-pointer px-2 py-1 text-sm whitespace-nowrap group-hover:bg-[#313346] after:absolute after:inset-0 focus:bg-[#313346] focus:outline-none"
           >
             <span className={`inline-block transition-transform ${isOpen ? "rotate-90" : ""}`}>
               ▸

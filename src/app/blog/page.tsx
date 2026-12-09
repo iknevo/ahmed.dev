@@ -17,7 +17,7 @@ export default async function BlogPage() {
       <PageHeader
         title="blog"
         count={posts?.length}
-        hint="j/k select · enter read · mouse wheel to scroll · gb to go back"
+        hint="j/k select · enter read · gb to go back"
       />
 
       {posts ? <PostList posts={posts} /> : <LoadError what="posts" />}

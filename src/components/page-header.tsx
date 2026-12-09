@@ -24,12 +24,28 @@ export function PageHeader({
         )}
       </div>
 
-      <p
-        className={`text-foreground/50 hidden px-2 text-sm md:block ${title ? "text-center" : ""}`}
-      >
-        &quot; {hint} · ? help
-      </p>
+      <KeyHints hints={hint.split(" · ")} className={title ? "text-center" : ""} />
     </div>
+  );
+}
+
+/**
+ * The dimmed `" j/k move · …` line of keybinding hints. The finder and help hints are
+ * appended everywhere. Wraps only between hints, never inside one.
+ */
+export function KeyHints({ hints, className = "" }: { hints: string[]; className?: string }) {
+  const all = [...hints, "space space find", "? help"];
+
+  return (
+    <p className={`text-foreground/50 hidden px-2 text-sm text-balance md:block ${className}`}>
+      &quot;{" "}
+      {all.map((text, i) => (
+        <span key={text}>
+          <span className="whitespace-nowrap">{text}</span>
+          {i < all.length - 1 && " · "}
+        </span>
+      ))}
+    </p>
   );
 }
 

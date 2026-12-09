@@ -3,13 +3,16 @@
 import Link from "next/link";
 
 import type { BlogPost } from "@/lib/portfolio-api";
+import { postFinderItems } from "@/lib/post-finder-items";
 
+import { useFinderSource } from "@/components/finder-source";
 import { PostMeta, PostTags } from "@/components/post-meta";
 
 import { useModeStore } from "@/state/mode-store";
 
 export function PostList({ posts }: { posts: BlogPost[] }) {
   const setFocusedIndex = useModeStore((state) => state.setFocusedIndex);
+  useFinderSource("blog", postFinderItems(posts));
 
   return (
     <ul className="flex flex-col gap-4">

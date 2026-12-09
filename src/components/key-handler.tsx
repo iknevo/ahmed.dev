@@ -3,10 +3,15 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
+import { openLink } from "@/lib/open-link";
+
 import { backShortcut, links, parentPath } from "@/config/links";
+import { useFinderStore } from "@/state/finder-store";
 import { useModeStore } from "@/state/mode-store";
 
 const SCROLL_STEP_PX = 100;
+/** How long the first <space> of <space><space> waits for the second, like vim's timeoutlen. */
+const LEADER_TIMEOUT_MS = 1000;
 
 type Shortcut = { shortcut: string; run: () => void };
 
@@ -23,22 +28,18 @@ export function KeyHandler() {
   }, [pathname]);
 
   useEffect(() => {
-    function openLink(href: string) {
-      if (href.startsWith("/")) return router.push(href);
-      if (href.startsWith("mailto:")) return void (window.location.href = href);
+    let leaderTimer: ReturnType<typeof setTimeout> | undefined;
 
-      // Firefox-based browsers (Zen) block window.open from keydown handlers.
-      // Omit "noopener" so we can detect the block, then clear opener manually.
-      const win = window.open(href, "_blank");
-      if (win) win.opener = null;
-      else window.location.href = href;
+    function cancelLeader() {
+      clearTimeout(leaderTimer);
+      leaderTimer = undefined;
     }
 
     const shortcuts: Shortcut[] = [
       ...(pathname !== "/"
         ? [{ shortcut: backShortcut, run: () => router.push(parentPath(pathname)) }]
         : []),
-      ...links.map(({ shortcut, href }) => ({ shortcut, run: () => openLink(href) })),
+      ...links.map(({ shortcut, href }) => ({ shortcut, run: () => openLink(href, router) })),
     ];
 
     function exitInsert() {
@@ -61,7 +62,29 @@ export function KeyHandler() {
         return;
       }
 
+      // The finder's own input handles every key while it's open.
+      if (useFinderStore.getState().isOpen) return;
+
       if (store.mode === "NORMAL") {
+        if (event.key === " ") {
+          // Space only ever means the leader now, so it no longer scrolls or presses buttons.
+          event.preventDefault();
+          if (event.repeat) return;
+
+          if (leaderTimer === undefined) {
+            leaderTimer = setTimeout(cancelLeader, LEADER_TIMEOUT_MS);
+            return;
+          }
+
+          cancelLeader();
+          (document.activeElement as HTMLElement | null)?.blur();
+          store.setMode("INSERT");
+          useFinderStore.getState().setOpen(true);
+          return;
+        }
+
+        cancelLeader();
+
         if (event.key === "?") {
           event.preventDefault();
           store.setHelpOpen(true);
@@ -145,7 +168,10 @@ export function KeyHandler() {
     }
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      cancelLeader();
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [router, pathname]);
 
   return null;

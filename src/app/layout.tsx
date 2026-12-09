@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { FuzzyFinder } from "@/components/fuzzy-finder";
 import { HelpOverlay } from "@/components/help-overlay";
 import { KeyHandler } from "@/components/key-handler";
 import { Signature } from "@/components/signature";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <StatusLine />
         <HelpOverlay />
+        <FuzzyFinder />
         <Signature />
       </body>
     </html>

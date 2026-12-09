@@ -1,5 +1,6 @@
 import { AsciiArt } from "@/components/ascii-art";
 import { LinksMenu } from "@/components/links-menu";
+import { KeyHints } from "@/components/page-header";
 
 export default function Home() {
   return (
@@ -13,9 +14,7 @@ export default function Home() {
 
         <LinksMenu />
 
-        <p className="text-foreground/50 hidden self-start px-2 text-sm md:block">
-          &quot; j/k move · enter open · type a shortcut to jump · esc cancel · ? help
-        </p>
+        <KeyHints hints={["j/k move", "enter open"]} className="self-start" />
       </main>
     </>
   );

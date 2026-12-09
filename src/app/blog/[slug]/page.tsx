@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { type BlogPost, getPost, getPosts } from "@/lib/portfolio-api";
+import { postFinderItems } from "@/lib/post-finder-items";
 
+import { FinderSource } from "@/components/finder-source";
 import { PageHeader } from "@/components/page-header";
 import { PostContent } from "@/components/post-content";
 import { PostMeta, PostTags } from "@/components/post-meta";
@@ -37,6 +39,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   return (
     <main className="mt-5 mb-8 flex w-full flex-col gap-8 px-4 lg:w-3/4 lg:max-w-5xl">
       <TrackPostView postId={post._id} />
+      {posts && <FinderSource title="blog" items={postFinderItems(posts)} />}
       <PageHeader />
 
       <article className="flex flex-col gap-6 select-text">

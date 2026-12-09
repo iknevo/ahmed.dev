@@ -17,7 +17,7 @@ export default async function ProjectsPage() {
       <PageHeader
         title="projects"
         count={projects?.length}
-        hint="j/k select · enter view more · mouse wheel to scroll · gb to go back"
+        hint="j/k select · enter view more · gb to go back"
       />
 
       {projects ? <ProjectList projects={projects} /> : <LoadError what="projects" />}

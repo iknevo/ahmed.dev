@@ -5,10 +5,30 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import type { Project } from "@/lib/portfolio-api";
 
+import { useFinderSource } from "@/components/finder-source";
+
 import { useModeStore } from "@/state/mode-store";
 
 export function ProjectList({ projects }: { projects: Project[] }) {
   const [openId, setOpenId] = useState<string | null>(null);
+
+  useFinderSource(
+    "projects",
+    projects.map((project) => ({
+      id: project._id,
+      label: project.name,
+      hint: String(project.year),
+      onSelect: () => {
+        const toggle = document.querySelector<HTMLElement>(
+          `[aria-controls="${detailsIdFor(project._id)}"]`
+        );
+        toggle?.focus({ preventScroll: true });
+        // A row that's already open won't re-run ProjectRow's scroll effect.
+        if (openId === project._id) toggle?.closest("li")?.scrollIntoView({ block: "start" });
+        setOpenId(project._id);
+      },
+    }))
+  );
 
   return (
     <ul className="flex flex-col gap-4">
@@ -35,7 +55,7 @@ type ProjectRowProps = {
 function ProjectRow({ project, index, isOpen, onToggle }: ProjectRowProps) {
   const { _id, name, year, description, features, techStack, thumbnail, liveUrl, sourceCode } =
     project;
-  const detailsId = `project-${_id}-details`;
+  const detailsId = detailsIdFor(_id);
   const rowRef = useRef<HTMLLIElement>(null);
   const setFocusedIndex = useModeStore((state) => state.setFocusedIndex);
 
@@ -133,6 +153,10 @@ function ProjectRow({ project, index, isOpen, onToggle }: ProjectRowProps) {
       )}
     </li>
   );
+}
+
+function detailsIdFor(projectId: string) {
+  return `project-${projectId}-details`;
 }
 
 function TechTags({ techStack, className }: { techStack: string[]; className: string }) {

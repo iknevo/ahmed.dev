@@ -9,7 +9,7 @@ const motions = [
   { keys: "esc", action: "clear selection / cancel a shortcut" },
   { keys: backShortcut, action: "go back up one level" },
   { keys: "space space", action: "fuzzy find this page's items (posts, projects or links)" },
-  { keys: "ctrl-j / ctrl-k", action: "move down / up in the finder (arrows work too)" },
+  { keys: "↓ / ↑", action: "move down / up in the finder" },
   { keys: "?", action: "toggle this help" },
 ];
 

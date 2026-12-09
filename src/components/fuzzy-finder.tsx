@@ -75,12 +75,12 @@ function FinderDialog() {
     // Keep the global key-handler out of it: Esc/Enter here shouldn't also clear the page's selection.
     event.stopPropagation();
 
-    const key = event.key.toLowerCase();
-    const isDown = event.key === "ArrowDown" || (event.ctrlKey && key === "j");
-    const isUp = event.key === "ArrowUp" || (event.ctrlKey && key === "k");
+    // Arrows only: Ctrl+j/k and Ctrl+n/p all collide with browser shortcuts (Zen's search bar, new window).
+    const isDown = event.key === "ArrowDown";
+    const isUp = event.key === "ArrowUp";
 
     if (isDown || isUp) {
-      // Also stops the browser's own Ctrl+j (downloads) and Ctrl+k (search bar).
+      // Stops the caret jumping to the start/end of the input.
       event.preventDefault();
       move(isDown ? 1 : -1);
     } else if (event.key === "Enter") {

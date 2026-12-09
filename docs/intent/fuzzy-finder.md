@@ -9,7 +9,7 @@
   - `/projects` → projects first, then the main-page links under a `links` divider
   - The page's own items always rank above the links, however well a link matches. (Changed 2026-12-09: this was strictly scoped at first.)
 - **Look:** Matches the current styles: a floating box like the `help.txt` overlay, a mode-coloured title bar, INSERT mode while typing, and matched characters highlighted.
-- **Keys:** Typing filters; ↑/↓ and `Ctrl+j`/`Ctrl+k` move the selection; `Enter` opens; `Esc` closes. Listed in the `?` help.
+- **Keys:** Typing filters; ↑/↓ move the selection; `Enter` opens; `Esc` closes. Listed in the `?` help.
 - **Success:** On any page, `<space><space>`, a few letters and `Enter` gets to the wanted item, and it feels native to the site.
 - **Out of scope:** Preview pane; searching another section's items (no posts from `/projects`, for example); searching post headings or content; a mouse or mobile trigger button; `Ctrl+K`/`Cmd+K` as the key that opens the finder.
 
@@ -63,7 +63,7 @@
   - When nothing matches, the list shows `no matches`.
 - **Mode:** opening sets INSERT mode, so the status line turns green. Closing sets NORMAL mode.
 - **Keys:**
-  - `↓`/`↑` and `Ctrl+j`/`Ctrl+k` move the selection, clamped to the list. Call `preventDefault()` on both, because Chrome and Firefox bind `Ctrl+j` (downloads) and `Ctrl+k` (search bar) by default.
+  - `↓`/`↑` move the selection, clamped to the list. Call `preventDefault()` so the caret doesn't jump to the start or end of the input.
   - `Enter` runs `onSelect`, or else `openLink(href)`, then closes the finder.
   - `Esc` closes it. Clicking the backdrop also closes it.
 - Clicking a result row also selects it. This costs almost nothing, and the trigger itself still has no mouse version.
@@ -78,7 +78,7 @@
 - Run `bun run typecheck` and `bun run lint`.
 - Run `bun run dev` and test each route in a browser:
   - `/`, `/blog`, `/blog/<slug>`, `/projects`, `/skills`, `/experience`
-  - On each one: open the finder, filter, move with the keys, open an item with `Enter`, and close it with `Esc`. Check that `Ctrl+j`/`Ctrl+k` move the selection and don't trigger the browser's own shortcuts, in both Chrome and Zen.
+  - On each one: open the finder, filter, move with the keys, open an item with `Enter`, and close it with `Esc`. Check that `↓`/`↑` move the selection.
 - Check that the leader times out, and that a single `Space` followed by a letter still starts `g…` shortcuts normally.
 - Before writing code, read the relevant guides in `node_modules/next/dist/docs/` (as `AGENTS.md` requires).
 
@@ -88,3 +88,4 @@
 - **B. A single `Space`:** it is now only the first half of the leader, so it no longer scrolls the page or presses a focused button. `Enter` and `j`/`k` cover those.
 - **C. Hints:** the binding is listed only in the `?` help, not in each page's hint line.
 - **D. Links on every page (2026-12-09):** list pages show their own items first, then the main links under a divider. Searching from a list page can therefore reach GitHub, Contact and the rest without leaving the page.
+- **E. Arrows only (2026-12-09):** `Ctrl+j`/`Ctrl+k` didn't work in Zen. Both are its search-bar shortcuts on Linux; it shows "Ctrl+J again to Focus the Search Bar" and lets a second press through. `Ctrl+n` is normally reserved by browsers for a new window. So `↓`/`↑` are the only movement keys.
